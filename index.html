@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#260b35">
+<title>For Samikshya ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px;display:grid;place-items:center;
+font-family:Georgia,serif;color:#fff;text-align:center;overflow-x:hidden;
+background:radial-gradient(circle at 20% 10%,#71305f 0,#32133f 38%,#10091f 100%)}
+.card{position:relative;z-index:1;width:min(100%,520px);padding:32px 23px;border:1px solid #ff9acb;
+border-radius:26px;background:rgba(255,255,255,.08);box-shadow:0 0 35px #e84b9b55;backdrop-filter:blur(8px)}
+.heart{font-size:56px;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+h1{font-size:clamp(2rem,8vw,3rem);color:#ffacd4;margin:12px 0}
+h2{color:#ffd2e8}
+p{line-height:1.75;color:#fff0f7}
+.note{padding:18px;margin:24px 0;border:1px solid #f78cbe;border-radius:18px;background:#ffffff0d}
+button{border:0;border-radius:30px;padding:13px 28px;margin:8px;font-size:1rem;font-weight:bold;cursor:pointer}
+.yes{background:#ff5ca8;color:white;box-shadow:0 5px 20px #ff5ca866}
+.no{background:#fff;color:#64204c}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+#answer{display:none;margin-top:20px;padding:18px;border-radius:18px;background:#ffffff12}
+.signature{margin-top:28px;color:#ffc4e2}
+.petal{position:fixed;top:-30px;z-index:0;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.1}}
+.small{font:.85rem Arial,sans-serif;color:#ffd8eb}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="heart" aria-hidden="true">❤️</div>
+  <p class="small">A little surprise, made just for you</p>
+  <h1>Samikshya</h1>
+  <h2>There's something I'd like to tell you… 🌹</h2>
+  <section class="note">
+    <p>Dear Samikshya,</p>
+    <p>You’ve become someone special to me. Your smile and the little moments we share make my days brighter.</p>
+    <p>I’m not asking you to be perfect, and I won’t promise that I am. I just want to be honest about how I feel and treat you with kindness and respect.</p>
+    <p><strong>I truly like you. ❤️</strong></p>
+  </section>
+  <h2>Would you like to give us a chance? 💗</h2>
+  <p>Whatever your answer is, I'll respect it.</p>
+  <button class="yes" onclick="respond(true)">YES ❤️</button>
+  <button class="no" onclick="respond(false)">NO</button>
+  <section id="answer" aria-live="polite"></section>
+  <div class="signature">Made with care by Shivam ♡</div>
+</main>
+<script>
+function respond(accepted){
+ const box=document.getElementById('answer');
+ box.style.display='block';
+ box.innerHTML=accepted
+ ? '<h2>Thank you, Samikshya! 💖</h2><p>You made me smile. Let’s take things one step at a time and make some lovely memories. 🌸</p>'
+ : '<h2>Thank you for being honest. ❤️</h2><p>I respect your feelings and your answer. Wishing you happiness always. 🌷</p>';
+ if(accepted){for(let i=0;i<24;i++){const p=document.createElement('span');p.className='petal';p.textContent=['💗','🌸','💕'][i%3];p.style.left=Math.random()*100+'vw';p.style.animationDuration=(4+Math.random()*4)+'s';p.style.fontSize=(16+Math.random()*18)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),8500)}}
+}
+setInterval(()=>{const p=document.createElement('span');p.className='petal';p.textContent='🌸';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(7+Math.random()*5)+'s';p.style.fontSize='18px';document.body.appendChild(p);setTimeout(()=>p.remove(),13000)},1200);
+</script>
+</body>
+</html>
